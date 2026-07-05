@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./app-icon.png" />
+    <link rel="apple-touch-icon" href="./app-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ТыГыДыК — поиск попутчиков по России</title>
+    <meta property="og:title" content="ТыГыДыК — поиск попутчиков по России" />
+    <meta property="og:image" content="/app-icon.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/app-icon.png" />
+    <script type="module" crossorigin src="./assets/index-C5pnwVNM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BaZIzWXn.css">
+  </head>
+  <body>
+    <script>
+      // Set the actual viewport height immediately before React mounts.
+      // This bypasses unreliable CSS percentage-height chains in VK iframe/WebView.
+      function setPH() {
+        document.documentElement.style.setProperty('--panel-height', window.innerHeight + 'px');
+      }
+      setPH();
+      window.addEventListener('resize', setPH);
+    </script>
+    <div id="root"></div>
+  </body>
+</html>

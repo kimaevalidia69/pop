@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #c8c8c8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (min-width: 480px) {
+  body {
+    background: #a8a8a8;
+  }
+
+  #root {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100%;
+  }
+
+  .app-container {
+    max-width: 420px;
+    width: 100%;
+    height: 100%;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.18);
+    background: var(--vkui--color_background);
+    position: relative;
+    transform: translate3d(0, 0, 0);
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 479px) {
+  .app-container {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+.app-container {
+  --vkui--color_background: #e4e4e4;
+  --vkui--color_background_content: #e4e4e4;
+  --vkui--color_background_secondary: #d0d0d0;
+  --vkui--color_background_tertiary: #d0d0d0;
+  --vkui--color_background_modal: #ececec;
+}
+
+/* ── Height chain (keep the chain intact so VKUI lays out correctly) ── */
+.vkuiSplitLayout,
+.vkuiSplitLayout__inner,
+.vkuiSplitCol,
+.vkuiSplitCol__animate,
+.vkuiEpic,
+.vkuiView,
+.vkuiView__panels {
+  height: 100% !important;
+}
+
+/* Panel is NOT the scroller – it just clips */
+.vkuiPanel {
+  height: 100% !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* Panel inner gets padding-top from VKUI for the fixed header.
+   We don't set overflow here – scrolling happens in .panel-content */
+.vkuiPanel__in {
+  box-sizing: border-box !important;
+}
+
+/* ── Explicit scroll container ──────────────────────────────────────────
+   --panel-height is set by the inline script in index.html via
+   window.innerHeight.  This bypasses percentage-height chain issues.
+   Header ≈ 56px, tabbar ≈ 56px → 112px total chrome.
+   Panels WITHOUT tabbar (role selection) use --panel-height - 56px but
+   that view is short so it doesn't need its own scroll container.
+   ─────────────────────────────────────────────────────────────────── */
+.panel-content {
+  height: calc(var(--panel-height, 100vh) - 112px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Smooth tap */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 3px;
+}
+
+/* Panel header */
+.vkuiPanelHeader {
+  background: #c8c8c8 !important;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+}
+
+.vkuiPanelHeader__in {
+  background: transparent !important;
+}
+
+/* Modals */
+.vkuiModalRoot__modal {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Card styling */
+.vkuiRichCell {
+  background: #efefef;
+  margin: 8px 12px;
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+.vkuiGroup__header {
+  padding-left: 16px !important;
+}
+
+/* Tabbar */
+.vkuiTabbar__host {
+  background: #c8c8c8 !important;
+  box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.12) !important;
+}
+
+.vkuiPullToRefresh {
+  min-height: auto;
+}
+
+.vkuiSnackbar {
+  bottom: 16px !important;
+}
+
+/* ── Date / Time inputs ── */
+.date-time-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1.5px solid rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  min-height: 44px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.date-time-input-wrapper:focus-within {
+  border-color: #5a5a5a;
+  box-shadow: 0 0 0 3px rgba(90, 90, 90, 0.12);
+}
+
+.date-time-input-wrapper svg {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+  color: #555;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+input[type="time"],
+input[type="date"] {
+  width: 100%;
+  padding: 11px 12px 11px 40px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #000;
+  font-size: 16px;
+  font-family: inherit;
+  font-weight: 500;
+  box-sizing: border-box;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  opacity: 0.35;
+  cursor: pointer;
+}
+
+input[type="time"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit {
+  padding: 0;
+}
+
+input[type="time"]::-webkit-datetime-edit-fields-wrapper,
+input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
